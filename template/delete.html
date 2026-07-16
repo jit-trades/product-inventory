@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Product</title>
+    <style>
+        :root {
+            --danger: #dc2626;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--light); color: var(--dark); display: flex; align-items: center; justify-content: center; height: 100vh; padding: 20px; }
+        .card { max-width: 450px; width: 100%; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); text-align: center; }
+        .icon { font-size: 48px; margin-bottom: 15px; color: var(--danger); }
+        h1 { font-size: 20px; margin-bottom: 12px; }
+        p { color: #64748b; font-size: 15px; margin-bottom: 25px; line-height: 1.5; }
+        .btn-group { display: flex; gap: 10px; }
+        .btn { flex: 1; padding: 12px; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 15px; cursor: pointer; border: none; }
+        .btn-danger { background-color: var(--danger); color: white; }
+        .btn-cancel { background-color: #e2e8f0; color: var(--dark); }
+        .btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">⚠️</div>
+        <h1>Remove Inventory Record?</h1>
+        <p>Are you sure you want to permanently delete <strong>{{ product.product_name }}</strong> (ID: {{ product.product_id }})? This operational choice cannot be undone.</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="btn-group">
+                <button type="submit" class="btn btn-danger">Yes, Delete Record</button>
+                <a href="{% url 'product_list' %}" class="btn btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
